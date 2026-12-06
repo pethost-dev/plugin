@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "pethost-sandboxes": {
-      "type": "http",
-      "url": "https://mcp.pethost.dev/sandboxes"
-    }
-  }
-}
