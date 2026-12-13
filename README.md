@@ -4,9 +4,9 @@
 
 [Pethost](https://pethost.dev) is the agent-first cloud for everything you build: your agent
 deploys and debugs your apps, and you see all of it in a simple panel. This plugin connects the
-agent you already use (Claude Code, Codex, Cursor, ChatGPT, Gemini CLI or any other with skills
-and MCP) to your Pethost machine. Say “deploy this” and it is live, with HTTPS, backups and
-logs.
+agent you already use (Claude Code, Codex, Cursor, Antigravity, ChatGPT, Gemini CLI or any
+other with skills and MCP) to your Pethost machine. Say “deploy this” and it is live, with
+HTTPS, backups and logs.
 
 - **Made for AI agents.** A skill and an MCP server. The agent deploys, reads
   logs and requests, rolls back and restores, in plain words from you.
@@ -35,6 +35,7 @@ To install it by hand:
 | **Claude Code** | `claude plugin marketplace add pethost-dev/plugin`, then `claude plugin install pethost@pethost` |
 | **Claude apps** (no terminal) | [Pethost in Claude's directory](https://claude.ai/directory/plugins/27da2ada-7da5-490d-b118-306edc2ece1d%40anthropic-plugin-directory), or this repository added as a plugin in the app's settings. |
 | **Codex** (CLI and desktop app) | `codex plugin marketplace add pethost-dev/plugin`, then `codex plugin add pethost@pethost` |
+| **Antigravity** (app, CLI and IDE) | `git clone https://github.com/pethost-dev/plugin`, then `agy plugin install ./plugin`. It reads `.antigravity-plugin/plugin.json` and `mcp_config.json`, and asks you to sign in when the server first connects. |
 | **Hermes Agent** | `hermes plugins install pethost-dev/plugin/hermes --enable`, then `hermes mcp add pethost --url https://mcp.pethost.dev/mcp --auth oauth` to sign in by OAuth: [`hermes/`](hermes/README.md) says how. |
 | **Cursor, Gemini CLI and any other agent** | The two parts apart. The skill: `npx skills add pethost-dev/plugin`. The MCP server: `https://mcp.pethost.dev/mcp` (streamable HTTP, sign-in by OAuth), added in the agent's own way. |
 | **ChatGPT** on the web | [Pethost in ChatGPT's plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6ac036b9c85c8191b99021c5935ec581), which Codex shows too. Or the MCP server alone, by its address, in developer mode. |

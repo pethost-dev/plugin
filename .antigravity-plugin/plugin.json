@@ -1,0 +1,18 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "pethost",
+  "displayName": "Pethost",
+  "description": "Deploy and run your projects on Pethost: a skill that says when and how, and the Pethost MCP server, which deploys Docker Compose projects and looks after them.",
+  "version": "1.10.0",
+  "logo": "skills/pethost/assets/icon.png",
+  "suggestedPrompts": [
+    "Deploy this project to Pethost and tell me its address",
+    "Show what runs on my Pethost machine",
+    "My site is down: check its logs on Pethost"
+  ],
+  "author": { "name": "Pethost", "email": "support@pethost.dev", "url": "https://pethost.dev" },
+  "homepage": "https://pethost.dev",
+  "repository": "https://github.com/pethost-dev/plugin",
+  "license": "MIT",
+  "keywords": ["pethost", "hosting", "deploy", "docker-compose", "mcp"]
+}
