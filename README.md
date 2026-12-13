@@ -135,8 +135,9 @@ agent or from a web panel: both show the same projects, logs and requests.
   it, never through our panel.
 
 **Pricing.** Starter is €9.99 a month for 2 vCPU, 3 GB of memory and 30 GB of SSD. Grow is
-€17.99 for 4 vCPU, 6 GB and 60 GB. Scale is €59.99 for 8 vCPU, 30 GB and 200 GB. Prices are without
-VAT. Whatever the plan, you can try anything: as many projects, containers and databases as
+€17.99 for 4 vCPU, 6 GB and 60 GB. Scale is €59.99 for 8 vCPU, 30 GB and 200 GB. Ultra, a limited
+edition, is €89.99 for a whole server, all of whose hardware is yours: 12 dedicated vCPU, 60 GB of RAM
+and 800 GB of NVMe SSD. Prices are without VAT. Whatever the plan, you can try anything: as many projects, containers and databases as
 fit, nothing metered, and nothing billed on top. There is no free tier, but Starter's first 48
 hours are free. [See the plans](https://pethost.dev/#pricing).
 
