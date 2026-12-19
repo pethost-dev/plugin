@@ -103,11 +103,10 @@ with `WorkspaceChoice`, which lists each one's id, name, size and what is free.
      the app's own `compose.yaml` still works, and moves with the app in a restore.
    - `LinkDatabase` links an app that already exists, as the apps' user (`app`), and writes
      nothing into its `/.env`: put `project.database.connection.url` there yourself (`GetProject`
-     of the database with `include_secret_values`), with `DeployProject` `files`. A user of its
-     own comes only with `CreateProject`'s `link_databases` and `own_user`. So an app signs in as
-     `app` whether `link_databases` without `own_user` or `LinkDatabase` linked it; only those in
-     the database's `own_user_projects` sign in as themselves, and only `link_databases` wrote
-     the connection into an app's `/.env`.
+     of the database with `include_secret_values`), with `DeployProject` `files`. Not for an app
+     in the database's `own_user_projects`: `CreateProject`'s `link_databases` with `own_user`, or
+     `MoveProject`, made it a user of its own and wrote it into its `/.env`, and the app goes on
+     signing in as that user when it is linked again.
    - A compose file that already has `ports:`, such as an app's own from its repository, deploys
      as it is: never edit them out. A published port that answers HTTP gets
      `<project>.<machine.apps_domain>` by itself (`project.url`; `<project>-<service>.…` each
@@ -163,7 +162,7 @@ with `WorkspaceChoice`, which lists each one's id, name, size and what is free.
 | A domain, a second address | `DeployProject` with `{"project_id":"…","x_pethost":{"routes":[…]}}`: every route of `project.routes` as it is, plus the new one. "My domain" is `machine.apps_domain` unless the person names another. A domain they own: add the route, then tell them the one DNS record to make, a CNAME from that host to the `machine.hostname` of the project's workspace (an ALIAS for a bare domain like `example.com`; never an IP address). The certificate comes by itself once it resolves. |
 | Another name for people | `DeployProject` with `{"project_id":"…","x_pethost":{"metadata":{"name":"…"}}}`. |
 | A password on the site | `DeployProject` with `{"project_id":"…","x_pethost":{"password":"…"}}`: the person's, or one generated as any secret is (see "Deploy something new"), of at least 8 characters. Every address of the project then answers 401 with a password page. Tell the person the password once: nothing returns it. `project.password_protected` says it is set. New code that must not be seen: set the password first, in a call of its own, then deploy the code. A new project: send the password in `CreateProject`'s `x_pethost`. |
-| Roll back | `GetProject`: in `project.operations`, the newest deploy with `files_kept` is the version before. `DeployProject` with `{"project_id":"…","rollback_deploy_id":"<its operation_id>"}` puts its files back exactly (the `/.env`, the routes and the volumes' data stay as they are now); never retype an old file by hand. A GitHub project: `ListCommits`, then `DeployProject` with `commit`. The directory on your disk still holds the newer code afterwards: say so, since the next deploy from it brings that code back. |
+| Roll back | `GetProject`: in `project.operations`, the newest deploy with `files_kept` is the version before. `DeployProject` with `{"project_id":"…","rollback_deploy_id":"<its operation_id>"}` puts its files back exactly (the `/.env`, the routes and the volumes' data stay as they are now); never retype an old file by hand. A GitHub project: `DeployProject` with `commit`, that deploy's `github_commit.sha` (`ListCommits` lists the others). The directory on your disk still holds the newer code afterwards: say so, since the next deploy from it brings that code back. |
 | Restart, stop, start | `RunProjectAction` with `{"project_id":"…","restart_services":{}}` (`stop_services`, `start_services`). |
 | A newer image | `RunProjectAction` with `{"project_id":"…","recreate_service":{"service":"…","pull_latest_image":true}}`. |
 | Delete a project | `RunProjectAction` with `{"project_id":"…","delete_project":{}}`. While `machine.backups_enabled` is false it is gone for good: say so when it is done. An app's user and database of its own in a shared Postgres or MariaDB go with it, data and all. The databases it was linked to stay: delete each with its own `delete_project` if the person wants it gone too. |
